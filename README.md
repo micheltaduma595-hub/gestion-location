@@ -77,3 +77,14 @@ MAIL_CONTACT_ADDRESS=adresse-qui-recoit-les-messages@gmail.com
 ```
 
 `MAIL_PASSWORD` doit être un mot de passe d’application Google, généré après activation de la validation en deux étapes, et non le mot de passe habituel du compte. L’adresse `MAIL_FROM_ADDRESS` doit correspondre au compte Gmail authentifié. Après modification du `.env`, exécutez `php artisan config:clear`. En local, le réglage `MAIL_MAILER=log` écrit les e-mails dans `storage/logs/laravel.log` au lieu de les envoyer.
+
+## Déploiement de démonstration gratuit sur Render
+
+Le dépôt contient un Blueprint Render (`render.yaml`) et un Dockerfile pour déployer l’application avec PostgreSQL.
+
+1. Dans Render, choisissez **New + > Blueprint**, puis connectez le dépôt `micheltaduma595-hub/gestion-location` et la branche `main`.
+2. Vérifiez que le service web et PostgreSQL utilisent le plan **Free** avant de créer les ressources.
+3. Renseignez les valeurs demandées dans Render pour `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_CONTACT_ADDRESS`, `RENDER_ADMIN_NAME`, `RENDER_ADMIN_EMAIL` et `RENDER_ADMIN_PASSWORD`. Ne mettez jamais ces valeurs dans Git ou dans le chat. Le mot de passe administrateur doit contenir au moins 12 caractères.
+4. Lancez le déploiement. Render génère `APP_KEY`, relie PostgreSQL, exécute les migrations et crée le compte administrateur initial.
+
+Cette configuration est destinée à une démonstration : le service gratuit s’endort après 15 minutes d’inactivité, les fichiers téléversés peuvent être perdus au redémarrage, et la base PostgreSQL gratuite expire après 30 jours. Les données existantes ne sont pas importées.
