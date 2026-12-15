@@ -101,15 +101,14 @@
                                         @endif
                                     </td>
                                     <td>
-                                        <div class="fw-semibold">{{ $lease->client?->name ?? 'Client supprimé' }}</div>
+                                        <div class="compact-record-name">{{ $lease->client?->name ?? 'Client supprimé' }}</div>
                                         @if($lease->client)
                                             <div class="small text-muted">{{ $lease->client->email }}</div>
                                         @endif
                                     </td>
                                     <td>
-                                        <span>{{ $lease->start_date->format('d/m/Y') }}</span>
-                                        <i class="bi bi-arrow-right mx-1 text-muted"></i>
-                                        <span>{{ $lease->end_date->format('d/m/Y') }}</span>
+                                        <span class="compact-record-date">DU {{ $lease->start_date->format('d/m/Y') }}</span>
+                                        <span class="compact-record-date ms-1">AU {{ $lease->end_date->format('d/m/Y') }}</span>
                                     </td>
                                     <td>
                                         @if($lease->status === 'actif')

@@ -60,7 +60,7 @@
                                     @foreach($users as $user)
                                         <tr>
                                             <td>
-                                                <a href="{{ route('users.show', $user) }}" class="fw-bold text-decoration-none">
+                                                <a href="{{ route('users.show', $user) }}" class="compact-record-name text-decoration-none">
                                                     {{ $user->name }}
                                                 </a>
                                             </td>

@@ -49,7 +49,7 @@
                                 @endif
                             </div>
                             <div class="card-body text-center">
-                                <h2 class="h5 fw-bold mb-2">{{ $member->name }}</h2>
+                                <h2 class="compact-record-name mb-2">{{ $member->name }}</h2>
                                 <span class="badge {{ $roleBadge }} mb-3">
                                     {{ \App\Models\User::ROLES[$member->role] ?? $member->role }}
                                 </span>

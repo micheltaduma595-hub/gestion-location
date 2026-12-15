@@ -50,7 +50,7 @@
                                     @foreach($locataires as $locataire)
                                         <tr>
                                             <td>
-                                                <a href="{{ route('locataires.show', $locataire) }}" class="fw-bold text-decoration-none">
+                                                <a href="{{ route('locataires.show', $locataire) }}" class="compact-record-name text-decoration-none">
                                                     {{ implode(' ', array_filter([$locataire->nom, $locataire->postnom, $locataire->prenom])) }}
                                                 </a>
                                             </td>

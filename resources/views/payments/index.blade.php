@@ -148,7 +148,7 @@
                                         <div class="small text-muted mt-1">{{ $payment->created_at->format('d/m/Y H:i') }}</div>
                                     </td>
                                     <td>
-                                        <div class="fw-semibold">{{ $payment->locataire?->nom ?? 'Locataire supprimé' }} {{ $payment->locataire?->prenom }}</div>
+                                        <div class="compact-record-name">{{ $payment->locataire?->nom ?? 'Locataire supprimé' }} {{ $payment->locataire?->prenom }}</div>
                                         <div class="small text-muted">{{ $payment->locataire?->telephone }}</div>
                                     </td>
                                     <td>
@@ -159,7 +159,7 @@
                                     </td>
                                     <td>{{ $payment->month_covered }}</td>
                                     <td><span class="badge text-bg-info">{{ $payment->payment_method }}</span></td>
-                                    <td>{{ $payment->user?->name ?? '—' }}</td>
+                                    <td class="compact-record-name">{{ $payment->user?->name ?? '—' }}</td>
                                     <td class="text-end text-nowrap fw-bold text-success">{{ number_format($payment->amount, 2, ',', ' ') }} $</td>
                                     <td class="text-end">
                                         <div class="d-inline-flex gap-1">

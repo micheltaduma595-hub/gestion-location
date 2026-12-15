@@ -96,7 +96,7 @@
                                     <div class="small text-muted mb-3">
                                         <i class="bi bi-house-door me-1"></i>{{ $maintenanceRequest->house?->title ?? 'Logement non précisé' }}
                                         @if($isManager)
-                                            <span class="mx-1">·</span><i class="bi bi-person me-1"></i>{{ $maintenanceRequest->user?->name ?? 'Compte supprimé' }}
+                                            <span class="mx-1">·</span><i class="bi bi-person me-1"></i><span class="compact-record-name">{{ $maintenanceRequest->user?->name ?? 'Compte supprimé' }}</span>
                                             @if($maintenanceRequest->user?->email)
                                                 <span class="mx-1">·</span>{{ $maintenanceRequest->user->email }}
                                             @endif

@@ -110,7 +110,7 @@
                                                 @if($house->status == 'disponible')
                                                     <span class="badge bg-success">Disponible</span>
                                                 @else
-                                                    <span class="badge bg-danger">Louée</span>
+                                                    <span class="badge bg-danger compact-record-status">Louée</span>
                                                 @endif
                                             </td>
                                             <td class="text-end">

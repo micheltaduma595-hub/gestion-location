@@ -11,6 +11,21 @@ body * {
     font-size: 12pt !important;
 }
 
+.compact-record-name {
+    color: #000 !important;
+    font-size: 12px !important;
+    font-weight: normal !important;
+}
+
+.compact-record-status {
+    font-size: 12px !important;
+    font-weight: normal !important;
+}
+
+.compact-record-date {
+    font-size: 12px !important;
+}
+
 h1,
 h2,
 h3,
