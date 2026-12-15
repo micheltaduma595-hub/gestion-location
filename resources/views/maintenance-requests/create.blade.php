@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="fw-bold text-dark mb-0"><i class="bi bi-tools text-primary me-2"></i>Signaler un problème</h2>
+        <h2 class="fw-bold text-dark mb-0">Signaler un problème</h2>
     </x-slot>
 
     <div class="container">

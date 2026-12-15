@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div>
             <h2 class="fw-bold text-dark mb-1">
-                <i class="bi bi-gear text-primary me-2"></i>Paramètres de l’application
+                Paramètres de l’application
             </h2>
             <p class="text-muted mb-0">
                 {{ $isAdministrator ? 'Gérez votre profil et l’apparence de votre espace de gestion locative.' : 'Gérez les informations et la sécurité de votre compte.' }}
@@ -24,13 +24,7 @@
                             </div>
                         </div>
                         <div class="border rounded-3 bg-light d-flex align-items-center justify-content-center p-3 mb-3" style="min-height: 120px">
-                            @if($siteLogo)
-                                <img src="{{ asset('storage/' . $siteLogo) }}" alt="Logo actuel du site" style="max-width: 100%; max-height: 90px; object-fit: contain;">
-                            @else
-                                <div class="bg-dark text-white rounded-3 px-3 py-2 fw-bold">
-                                    <i class="bi bi-house-door-fill text-info me-1"></i>Gestion<span class="text-info">Loyer</span>
-                                </div>
-                            @endif
+                            <span class="fw-bold text-dark">{{ $siteLogo ? 'Logo personnalisé actif' : 'Aucun logo personnalisé' }}</span>
                         </div>
                         <p class="text-muted small flex-grow-1">Personnalisez le logo affiché dans l’espace de gestion et sur le site.</p>
                         <a href="{{ route('site-logo.edit') }}" class="btn btn-outline-primary">

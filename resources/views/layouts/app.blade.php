@@ -79,11 +79,6 @@
                 tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
                 <div class="offcanvas-header d-lg-none px-0 pt-0">
                     <a class="navbar-brand app-brand fw-bold" href="{{ url('/dashboard') }}" id="appSidebarLabel">
-                        @if($siteLogo)
-                            <img src="{{ asset('storage/' . $siteLogo) }}" alt="Logo du site" class="app-brand-logo">
-                        @else
-                            <i class="bi bi-house-door-fill text-info"></i>
-                        @endif
                         <span class="app-brand-name">{{ config('app.name') ?: 'GestionLoyer' }}</span>
                     </a>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
@@ -91,11 +86,6 @@
 
                 <div class="d-none d-lg-flex align-items-center mb-4 px-2 pt-2">
                     <a class="app-brand fw-bold fs-5 text-decoration-none" href="{{ url('/dashboard') }}">
-                        @if($siteLogo)
-                            <img src="{{ asset('storage/' . $siteLogo) }}" alt="Logo du site" class="app-brand-logo">
-                        @else
-                            <i class="bi bi-house-door-fill text-info me-2"></i>
-                        @endif
                         <span class="app-brand-name">{{ config('app.name') ?: 'GestionLoyer' }}</span>
                     </a>
                 </div>
@@ -215,11 +205,6 @@
             <div class="app-content flex-grow-1">
                 <header class="d-lg-none navbar navbar-dark bg-dark shadow-sm px-3">
                     <a class="navbar-brand app-brand fw-bold text-white" href="{{ url('/dashboard') }}">
-                        @if($siteLogo)
-                            <img src="{{ asset('storage/' . $siteLogo) }}" alt="Logo du site" class="app-brand-logo">
-                        @else
-                            <i class="bi bi-house-door-fill text-info"></i>
-                        @endif
                         <span class="app-brand-name">{{ config('app.name') ?: 'GestionLoyer' }}</span>
                     </a>
                     <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-label="Ouvrir le menu">

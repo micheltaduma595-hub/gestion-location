@@ -4,7 +4,7 @@
             <div class="col-md-8">
                 <div class="card shadow-sm border-0">
                     <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
-                        <h4 class="mb-0"><i class="bi bi-cash-coin text-info"></i> Encaisser un Loyer</h4>
+                        <h4 class="mb-0">Encaisser un Loyer</h4>
                         <a href="{{ route('payments.index') }}" class="btn btn-outline-light btn-sm">
                             <i class="bi bi-arrow-left"></i> Retour
                         </a>

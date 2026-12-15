@@ -2,7 +2,7 @@
     <div class="container py-4">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
             <div>
-                <h1 class="h3 fw-bold mb-1"><i class="bi bi-calendar2-range text-primary me-2"></i>Registre annuel</h1>
+                <h1 class="h3 fw-bold mb-1">Registre annuel</h1>
                 <p class="text-muted mb-0">Retrouvez les entrées et les sorties d’argent de l’année sélectionnée.</p>
             </div>
             <form method="GET" action="{{ route('annual-report.index') }}" class="d-flex align-items-center gap-2">

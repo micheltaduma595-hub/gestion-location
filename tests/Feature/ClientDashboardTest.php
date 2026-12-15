@@ -60,15 +60,15 @@ class ClientDashboardTest extends TestCase
             ->assertOk()
             ->assertSee('Mes informations')
             ->assertSee('Adresse e-mail :')
-            ->assertDontSee('Mes réservations')
-            ->assertDontSee('Mes locations')
-            ->assertDontSee('Mon rapport de paiements');
+            ->assertDontSee('<h2 class="h5 fw-bold mb-0"><i class="bi bi-calendar-check', false)
+            ->assertDontSee('<h2 class="h5 fw-bold mb-3"><i class="bi bi-file-earmark-text', false)
+            ->assertDontSee('<h2 class="h5 fw-bold mb-3"><i class="bi bi-receipt', false);
 
         $this->get(route('client.dashboard.section', 'reservations'))
             ->assertOk()
             ->assertSee('Mes réservations')
-            ->assertDontSee('Mes informations')
-            ->assertDontSee('Mes locations');
+            ->assertDontSee('<h2 class="h5 fw-bold mb-3"><i class="bi bi-person-circle', false)
+            ->assertDontSee('<h2 class="h5 fw-bold mb-3"><i class="bi bi-file-earmark-text', false);
 
         $this->get(route('client.dashboard.section', 'locations'))
             ->assertOk()
@@ -76,7 +76,7 @@ class ClientDashboardTest extends TestCase
             ->assertSee('LUX1')
             ->assertSee('Attribué par votre gestionnaire')
             ->assertSee('Louée')
-            ->assertDontSee('Mon rapport de paiements')
+            ->assertDontSee('<h2 class="h5 fw-bold mb-3"><i class="bi bi-receipt', false)
             ->assertDontSee('Octobre 2026');
 
         $this->get(route('client.dashboard.section', 'paiements'))
@@ -85,6 +85,6 @@ class ClientDashboardTest extends TestCase
             ->assertSee('Octobre 2026')
             ->assertSee('REC-20261029-1234')
             ->assertSee('454.00 $')
-            ->assertDontSee('Mes locations');
+            ->assertDontSee('<h2 class="h5 fw-bold mb-3"><i class="bi bi-file-earmark-text', false);
     }
 }

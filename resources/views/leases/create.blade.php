@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="fw-bold text-dark mb-0"><i class="bi bi-file-earmark-plus text-primary me-2"></i>Nouveau contrat de bail</h2>
+        <h2 class="fw-bold text-dark mb-0">Nouveau contrat de bail</h2>
     </x-slot>
 
     <div class="container">

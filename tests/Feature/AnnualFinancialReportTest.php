@@ -105,14 +105,14 @@ class AnnualFinancialReportTest extends TestCase
             'type' => 'income',
             'description' => 'Autre recette',
             'amount' => 120,
-            'occurred_on' => '2025-04-12',
+            'occurred_on' => '2025-04-12 00:00:00',
         ]);
         $this->assertDatabaseHas('financial_activities', [
             'user_id' => $manager->id,
             'type' => 'expense',
             'description' => 'Entretien',
             'amount' => 20,
-            'occurred_on' => '2025-04-13',
+            'occurred_on' => '2025-04-13 00:00:00',
         ]);
     }
 

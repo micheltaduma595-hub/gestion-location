@@ -3,7 +3,7 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
                 <h2 class="fw-bold text-dark mb-1">
-                    <i class="bi bi-bar-chart-line text-primary me-2"></i>Rapports et statistiques
+                    Rapports et statistiques
                 </h2>
                 <p class="text-muted mb-0">Vue d’ensemble financière et opérationnelle de votre gestion locative.</p>
             </div>

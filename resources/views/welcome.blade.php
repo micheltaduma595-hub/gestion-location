@@ -124,13 +124,6 @@
     <nav class="navbar navbar-expand-lg navbar-dark py-3">
         <div class="container">
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ route('home') }}">
-                @if($siteLogo)
-                    <img src="{{ asset('storage/' . $siteLogo) }}" alt="Logo du site" style="width: 48px; height: 48px; object-fit: cover; border-radius: .5rem;">
-                @else
-                    <div class="bg-primary text-white p-2 rounded-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                        <i class="bi bi-house-door-fill fs-5"></i>
-                    </div>
-                @endif
                 <span>GestionLoyer</span>
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -204,7 +197,7 @@
     <!-- Section Catalogue des Maisons Disponibles -->
     <main class="container my-5 py-4">
         <div class="text-center mb-5">
-            <h2 class="fw-bold text-dark"><i class="bi bi-houses text-primary me-2"></i> Nos Maisons Disponibles</h2>
+            <h2 class="fw-bold text-dark">Nos Maisons Disponibles</h2>
             <p class="text-muted">Chaque maison est une nouvelle histoire à commencer. Découvrez les logements disponibles et trouvez celui qui vous ressemble.</p>
         </div>
 

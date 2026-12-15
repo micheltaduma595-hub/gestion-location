@@ -62,11 +62,6 @@
             tabindex="-1" id="clientSidebar" aria-labelledby="clientSidebarLabel">
             <div class="offcanvas-header d-lg-none px-0 pt-0">
                 <a class="navbar-brand client-brand fw-bold" href="{{ route('dashboard') }}" id="clientSidebarLabel">
-                    @if($siteLogo)
-                        <img src="{{ asset('storage/' . $siteLogo) }}" alt="Logo du site" class="client-brand-logo">
-                    @else
-                        <i class="bi bi-house-door-fill text-info"></i>
-                    @endif
                     <span class="client-brand-name">GestionLoyer</span>
                 </a>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
@@ -74,11 +69,6 @@
 
             <div class="d-none d-lg-flex align-items-center mb-4 px-2 pt-2">
                 <a class="client-brand fw-bold fs-5" href="{{ route('dashboard') }}">
-                    @if($siteLogo)
-                        <img src="{{ asset('storage/' . $siteLogo) }}" alt="Logo du site" class="client-brand-logo">
-                    @else
-                        <i class="bi bi-house-door-fill text-info"></i>
-                    @endif
                     <span class="client-brand-name">GestionLoyer</span>
                 </a>
             </div>
@@ -140,11 +130,6 @@
         <div class="client-content flex-grow-1">
             <header class="d-lg-none navbar navbar-dark bg-dark shadow-sm px-3">
                 <a class="navbar-brand client-brand fw-bold text-white" href="{{ route('dashboard') }}">
-                    @if($siteLogo)
-                        <img src="{{ asset('storage/' . $siteLogo) }}" alt="Logo du site" class="client-brand-logo">
-                    @else
-                        <i class="bi bi-house-door-fill text-info"></i>
-                    @endif
                     <span class="client-brand-name">GestionLoyer</span>
                 </a>
                 <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#clientSidebar" aria-controls="clientSidebar" aria-label="Ouvrir le menu">
@@ -161,7 +146,7 @@
                 @if($section === 'informations')
                 <section class="card border-0 shadow-sm rounded-4 mb-4">
                     <div class="card-body p-4">
-                        <h2 class="h5 fw-bold mb-3"><i class="bi bi-person-circle text-primary me-2"></i>Mes informations</h2>
+                        <h2 class="h5 fw-bold mb-3">Mes informations</h2>
                         <div class="row">
                             <div class="col-md-6 mb-2"><span class="text-muted">Nom :</span> {{ auth()->user()->name }}</div>
                             <div class="col-md-6 mb-2"><span class="text-muted">Adresse e-mail :</span> {{ auth()->user()->email }}</div>
@@ -177,7 +162,7 @@
         <section class="card border-0 shadow-sm rounded-4 mb-4">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 class="h5 fw-bold mb-0"><i class="bi bi-calendar-check text-primary me-2"></i>Mes réservations</h2>
+                    <h2 class="h5 fw-bold mb-0">Mes réservations</h2>
                     <a href="{{ route('home') }}" class="btn btn-primary btn-sm">Trouver un logement</a>
                 </div>
                 @forelse($reservations as $reservation)
@@ -203,7 +188,7 @@
         @if($section === 'locations')
         <section class="card border-0 shadow-sm rounded-4">
             <div class="card-body p-4">
-                <h2 class="h5 fw-bold mb-3"><i class="bi bi-file-earmark-text text-primary me-2"></i>Mes locations</h2>
+                <h2 class="h5 fw-bold mb-3">Mes locations</h2>
                 @foreach($leases as $lease)
                     <div class="d-flex flex-column flex-md-row justify-content-between gap-2 border-top py-3">
                         <div>
@@ -241,7 +226,7 @@
         @if($section === 'paiements')
         <section class="card border-0 shadow-sm rounded-4 mt-4">
             <div class="card-body p-4">
-                <h2 class="h5 fw-bold mb-3"><i class="bi bi-receipt text-primary me-2"></i>Mon rapport de paiements</h2>
+                <h2 class="h5 fw-bold mb-3">Mon rapport de paiements</h2>
                 @forelse($payments as $payment)
                     <div class="d-flex flex-column flex-md-row justify-content-between gap-2 border-top py-3">
                         <div>

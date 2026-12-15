@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h1 class="h3 fw-bold text-dark mb-0">
-            <i class="bi bi-image text-primary me-2"></i>Logo du site
+            Logo du site
         </h1>
     </x-slot>
 
@@ -23,12 +23,19 @@
                     @if($siteLogo)
                         <img src="{{ asset('storage/' . $siteLogo) }}" alt="Logo actuel du site" class="border rounded-3 p-2" style="max-width: 260px; max-height: 120px; object-fit: contain;">
                     @else
-                        <div class="d-inline-flex align-items-center gap-2 bg-dark text-white rounded-3 px-3 py-2">
-                            <i class="bi bi-house-door-fill text-info"></i>
-                            <span class="fw-bold">Gestion<span class="text-info">Loyer</span></span>
-                        </div>
+                        <span class="fw-bold text-dark">Aucun logo personnalisé</span>
                     @endif
                 </div>
+
+                @if($siteLogo)
+                    <form method="POST" action="{{ route('site-logo.destroy') }}" class="mb-4" onsubmit="return confirm('Retirer le logo du site ?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-outline-danger rounded-pill px-4">
+                            <i class="bi bi-trash me-1"></i> Retirer le logo
+                        </button>
+                    </form>
+                @endif
 
                 <form method="POST" action="{{ route('site-logo.update') }}" enctype="multipart/form-data">
                     @csrf

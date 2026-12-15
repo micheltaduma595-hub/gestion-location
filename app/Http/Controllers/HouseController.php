@@ -4,32 +4,41 @@ namespace App\Http\Controllers;
 
 use App\Models\House;
 use App\Models\Locataire;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class HouseController extends Controller
 {
-    // Afficher toutes les maisons disponibles sur la page d'accueil ou catalogue
     public function index()
     {
+        $this->authorizeStaff();
+
         $houses = House::with('user')
             ->whereNull('locataire_id')
             ->whereDoesntHave('leases', fn ($query) => $query->where('status', 'actif'))
             ->latest()
             ->get();
-        return view('welcome', compact('houses')); 
+
+        return view('welcome', compact('houses'));
     }
 
     // Afficher le formulaire de création (réservé au gestionnaire/admin)
     public function create()
     {
+        $this->authorizeStaff();
+
         return view('houses.create');
     }
 
     // Enregistrer une nouvelle maison
     public function store(Request $request)
     {
+        $this->authorizeStaff();
+
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -39,7 +48,7 @@ class HouseController extends Controller
         ]);
 
         $imagePath = null;
-        
+
         // Vérification ultra-sécurisée : on s' assure que le fichier est présent et valide
         if ($request->hasFile('image')) {
             $file = $request->file('image');
@@ -64,18 +73,24 @@ class HouseController extends Controller
     // Afficher les détails d'une maison
     public function show(House $house)
     {
+        $this->authorizeStaff();
+
         return view('houses.show', compact('house'));
     }
 
     // Afficher le formulaire de modification
     public function edit(House $house)
     {
+        $this->authorizeStaff();
+
         return view('houses.edit', compact('house'));
     }
 
     // Mettre à jour les informations d'une maison
     public function update(Request $request, House $house)
     {
+        $this->authorizeStaff();
+
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -112,6 +127,8 @@ class HouseController extends Controller
     // Supprimer une maison
     public function destroy(House $house)
     {
+        $this->authorizeStaff();
+
         if ($house->image) {
             Storage::disk('public')->delete($house->image);
         }
@@ -125,28 +142,41 @@ class HouseController extends Controller
     public function clientChoisir(House $house)
     {
         $user = Auth::user();
+        abort_unless(in_array($user->role, ['client', 'locataire'], true), 403);
 
-        if ($house->isOccupied()) {
-            return redirect()->back()->with('error', 'Désolé, cette maison n\'est plus disponible.');
-        }
+        DB::transaction(function () use ($house, $user): void {
+            $lockedHouse = House::query()->lockForUpdate()->findOrFail($house->id);
 
-        $locataire = Locataire::where('email', $user->email)->first();
+            if ($lockedHouse->isOccupied()) {
+                throw ValidationException::withMessages([
+                    'house' => 'Désolé, cette maison n\'est plus disponible.',
+                ]);
+            }
 
-        if (!$locataire) {
-            $locataire = Locataire::create([
-                'nom' => $user->name,
-                'prenom' => '',
-                'telephone' => $user->phone ?? '',
-                'email' => $user->email,
-                'profession' => 'Non spécifié',
-            ]);
-        }
+            $locataire = Locataire::where('email', $user->email)->first();
 
-        $house->update([
-            'locataire_id' => $locataire->id,
-        ]);
-        $house->syncOccupancyStatus();
+            if (! $locataire) {
+                $locataire = Locataire::create([
+                    'nom' => $user->name,
+                    'prenom' => '',
+                    'telephone' => $user->phone ?? '',
+                    'email' => $user->email,
+                    'profession' => 'Non spécifié',
+                ]);
+            }
+
+            $lockedHouse->update(['locataire_id' => $locataire->id]);
+            $lockedHouse->syncOccupancyStatus();
+        });
 
         return redirect()->route('dashboard')->with('success', 'Félicitations ! Vous avez choisi cette maison avec succès.');
+    }
+
+    private function authorizeStaff(): void
+    {
+        abort_unless(
+            in_array(auth()->user()->role, [User::ROLE_ADMIN, User::ROLE_MANAGER], true),
+            403
+        );
     }
 }

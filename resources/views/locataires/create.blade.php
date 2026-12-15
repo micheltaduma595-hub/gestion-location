@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight fw-bold text-dark mb-0">
-            <i class="bi bi-person-plus-fill text-primary"></i> Ajouter un nouveau locataire
+            Ajouter un nouveau locataire
         </h2>
     </x-slot>
 

@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="d-flex justify-content-between align-items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight fw-bold text-dark mb-0">
-                <i class="bi bi-speedometer2 text-primary"></i> Tableau de Bord - Gestion Locative
+                Tableau de Bord - Gestion Locative
             </h2>
             <a href="{{ route('houses.create') }}" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
                 <i class="bi bi-plus-lg"></i> Ajouter une maison
@@ -73,7 +73,7 @@
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="fw-bold mb-0 text-secondary">
-                            <i class="bi bi-house-door"></i> Vos dernières maisons publiées
+                            Vos dernières maisons publiées
                         </h5>
                         <a href="{{ route('houses.index') }}" class="btn btn-outline-primary btn-sm">
                             Voir toutes les maisons <i class="bi bi-arrow-right ms-1"></i>

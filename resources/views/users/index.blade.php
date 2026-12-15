@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="d-flex justify-content-between align-items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight fw-bold text-dark mb-0">
-                <i class="bi bi-people-fill text-primary"></i> Gestion des Utilisateurs
+                Gestion des Utilisateurs
             </h2>
             <a href="{{ route('users.create') }}" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
                 <i class="bi bi-person-plus-fill"></i> Nouvel utilisateur
@@ -32,7 +32,7 @@
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
                     <h5 class="fw-bold mb-3 text-secondary">
-                        <i class="bi bi-list-nested"></i> Liste des utilisateurs enregistrés
+                        Liste des utilisateurs enregistrés
                     </h5>
 
                     @if($pendingRoleCount > 0)

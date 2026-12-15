@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="d-flex justify-content-between align-items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight fw-bold text-dark mb-0">
-                <i class="bi bi-pencil-square text-primary"></i> Modifier un locataire
+                Modifier un locataire
             </h2>
             <a href="{{ route('locataires.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
                 <i class="bi bi-arrow-left me-1"></i> Retour

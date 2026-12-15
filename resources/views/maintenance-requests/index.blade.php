@@ -3,7 +3,7 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
                 <h2 class="fw-bold text-dark mb-1">
-                    <i class="bi bi-tools text-primary me-2"></i>Réclamations / Maintenance
+                    Réclamations / Maintenance
                 </h2>
                 <p class="text-muted mb-0">
                     {{ $isManager ? 'Consultez les demandes des locataires et mettez à jour leur suivi.' : 'Déclarez un problème et suivez le traitement de vos demandes.' }}

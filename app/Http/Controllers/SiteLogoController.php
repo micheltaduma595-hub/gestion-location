@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\SiteLogo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use App\Support\SiteLogo;
 
 class SiteLogoController extends Controller
 {
@@ -51,7 +51,7 @@ class SiteLogoController extends Controller
         File::ensureDirectoryExists($directory);
         $fileName = $uploadedLogo->hashName();
         $uploadedLogo->move($directory, $fileName);
-        $newLogo = 'logos/' . $fileName;
+        $newLogo = 'logos/'.$fileName;
 
         try {
             SiteLogo::savePath($newLogo);
@@ -65,6 +65,15 @@ class SiteLogoController extends Controller
         }
 
         return redirect()->route('site-logo.edit')->with('success', 'Le logo du site a été mis à jour.');
+    }
+
+    public function destroy(Request $request): RedirectResponse
+    {
+        $this->authorizeLogoManagement();
+
+        SiteLogo::remove();
+
+        return redirect()->route('site-logo.edit')->with('success', 'Le logo du site a été retiré.');
     }
 
     private function uploadErrorMessage(?UploadedFile $logo): string

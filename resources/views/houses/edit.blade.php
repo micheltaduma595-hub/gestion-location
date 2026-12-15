@@ -15,7 +15,7 @@
             <div class="col-md-8">
                 <div class="card shadow-sm border-0 rounded-4 p-4">
                     <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h3 class="fw-bold text-primary mb-0"><i class="bi bi-house-gear me-2"></i> Modifier la Maison</h3>
+                        <h3 class="fw-bold text-primary mb-0">Modifier la Maison</h3>
                         <a href="{{ route('houses.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
                             <i class="bi bi-arrow-left me-1"></i> Retour
                         </a>

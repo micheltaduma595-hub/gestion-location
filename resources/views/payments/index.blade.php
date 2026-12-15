@@ -3,7 +3,7 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
                 <h2 class="fw-bold text-dark mb-1">
-                    <i class="bi bi-cash-stack text-primary me-2"></i>Suivi des paiements & loyers
+                    Suivi des paiements & loyers
                 </h2>
                 <p class="text-muted mb-0">Suivez les encaissements et consultez l’historique des loyers.</p>
             </div>

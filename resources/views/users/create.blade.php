@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="d-flex justify-content-between align-items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight fw-bold text-dark mb-0">
-                <i class="bi bi-person-plus text-primary"></i> Ajouter un nouvel utilisateur
+                Ajouter un nouvel utilisateur
             </h2>
             <a href="{{ route('users.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 shadow-sm">
                 <i class="bi bi-arrow-left"></i> Retour

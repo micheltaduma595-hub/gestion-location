@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="d-flex justify-content-between align-items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight fw-bold text-dark mb-0">
-                <i class="bi bi-person-vcard-fill text-primary"></i> Informations de l’utilisateur
+                Informations de l’utilisateur
             </h2>
             <a href="{{ route('users.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
                 <i class="bi bi-arrow-left me-1"></i> Retour

@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Support\SiteLogo;
 use App\Models\User;
+use App\Support\SiteLogo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -22,7 +22,7 @@ class SiteLogoTest extends TestCase
             ->assertSee('Choisir une image depuis votre ordinateur');
     }
 
-    public function test_client_dashboard_displays_the_configured_site_logo(): void
+    public function test_custom_site_logo_can_be_removed(): void
     {
         Storage::fake('local');
         Storage::fake('public');
@@ -30,10 +30,17 @@ class SiteLogoTest extends TestCase
         SiteLogo::savePath('logos/system-logo.png');
         $client = User::factory()->create(['role' => User::ROLE_CLIENT]);
 
-        $this->get(route('home'))
-            ->assertOk()
-            ->assertSee('GestionLoyer')
-            ->assertSee(asset('storage/logos/system-logo.png'), false);
+        $this->actingAs($client)
+            ->delete(route('site-logo.destroy'))
+            ->assertForbidden();
+
+        $manager = User::factory()->create(['role' => User::ROLE_MANAGER]);
+        $this->actingAs($manager)
+            ->delete(route('site-logo.destroy'))
+            ->assertRedirect(route('site-logo.edit'));
+
+        Storage::disk('public')->assertMissing('logos/system-logo.png');
+        $this->assertNull(SiteLogo::path());
 
         $this->actingAs($client)
             ->get(route('dashboard'))
@@ -43,7 +50,6 @@ class SiteLogoTest extends TestCase
             ->assertSee('Navigation principale')
             ->assertSee('Paramètres de l’application')
             ->assertSee('Réclamations / Maintenance')
-            ->assertSee('alt="Logo du site"', false)
-            ->assertSee(asset('storage/logos/system-logo.png'), false);
+            ->assertDontSee('alt="Logo du site"', false);
     }
 }

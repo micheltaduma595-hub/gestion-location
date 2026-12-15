@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Payment;
-use App\Models\Locataire;
 use App\Models\House;
+use App\Models\Locataire;
+use App\Models\Payment;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class PaymentController extends Controller
 {
@@ -15,6 +17,8 @@ class PaymentController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorizeStaff();
+
         $validated = $request->validate([
             'q' => ['nullable', 'string', 'max:255'],
             'payment_method' => ['nullable', 'string', 'max:100'],
@@ -67,10 +71,13 @@ class PaymentController extends Controller
      */
     public function create()
     {
+        $this->authorizeStaff();
+
         Locataire::syncTenantAccounts();
         $locataires = Locataire::all();
         // Récupère toutes les maisons pour qu'elles s'affichent à coup sûr
-        $houses = House::all(); 
+        $houses = House::all();
+
         return view('payments.create', compact('locataires', 'houses'));
     }
 
@@ -79,6 +86,8 @@ class PaymentController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizeStaff();
+
         $request->validate([
             'locataire_id' => 'required|exists:locataires,id',
             'house_id' => 'required|exists:houses,id',
@@ -88,7 +97,7 @@ class PaymentController extends Controller
         ]);
 
         // Génération d'une référence unique pour le reçu (ex: REC-20261012-5842)
-        $reference = 'REC-' . date('Ymd') . '-' . rand(1000, 9999);
+        $reference = 'REC-'.now()->format('Ymd').'-'.strtoupper(Str::random(6));
 
         Payment::create([
             'locataire_id' => $request->locataire_id,
@@ -108,6 +117,8 @@ class PaymentController extends Controller
      */
     public function show(Payment $payment)
     {
+        $this->authorizeStaff();
+
         return view('payments.receipt', compact('payment'));
     }
 
@@ -116,9 +127,12 @@ class PaymentController extends Controller
      */
     public function edit(Payment $payment)
     {
+        $this->authorizeStaff();
+
         Locataire::syncTenantAccounts();
         $locataires = Locataire::all();
         $houses = House::all();
+
         return view('payments.edit', compact('payment', 'locataires', 'houses'));
     }
 
@@ -127,6 +141,8 @@ class PaymentController extends Controller
      */
     public function update(Request $request, Payment $payment)
     {
+        $this->authorizeStaff();
+
         $validated = $request->validate([
             'locataire_id' => 'required|exists:locataires,id',
             'house_id' => 'required|exists:houses,id',
@@ -145,7 +161,18 @@ class PaymentController extends Controller
      */
     public function destroy(Payment $payment)
     {
+        $this->authorizeStaff();
+
         $payment->delete();
+
         return redirect()->route('payments.index')->with('success', 'Paiement supprimé avec succès.');
+    }
+
+    private function authorizeStaff(): void
+    {
+        abort_unless(
+            in_array(auth()->user()->role, [User::ROLE_ADMIN, User::ROLE_MANAGER], true),
+            403
+        );
     }
 }

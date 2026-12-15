@@ -12,6 +12,8 @@ class LeaseController extends Controller
 {
     public function index(Request $request)
     {
+        $this->authorizeStaff();
+
         $leases = Lease::with(['house', 'client'])
             ->when(in_array($request->query('status'), ['actif', 'termine'], true), function ($query) use ($request) {
                 $query->where('status', $request->query('status'));
@@ -43,6 +45,8 @@ class LeaseController extends Controller
 
     public function create()
     {
+        $this->authorizeStaff();
+
         return view('leases.create', [
             'lease' => new Lease(['status' => 'actif']),
             'clients' => $this->clients(),
@@ -52,6 +56,8 @@ class LeaseController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorizeStaff();
+
         $validated = $this->validateLease($request);
 
         if ($validated['status'] === 'actif' && Lease::where('house_id', $validated['house_id'])->where('status', 'actif')->exists()) {
@@ -68,6 +74,8 @@ class LeaseController extends Controller
 
     public function edit(Lease $lease)
     {
+        $this->authorizeStaff();
+
         return view('leases.edit', [
             'lease' => $lease,
             'clients' => $this->clients(),
@@ -77,6 +85,8 @@ class LeaseController extends Controller
 
     public function update(Request $request, Lease $lease)
     {
+        $this->authorizeStaff();
+
         $validated = $this->validateLease($request);
 
         if (
@@ -109,6 +119,8 @@ class LeaseController extends Controller
 
     public function destroy(Lease $lease)
     {
+        $this->authorizeStaff();
+
         $house = $lease->house;
         $lease->delete();
         $house->syncOccupancyStatus();
@@ -149,5 +161,13 @@ class LeaseController extends Controller
         }
 
         return $query->orderBy('title')->get();
+    }
+
+    private function authorizeStaff(): void
+    {
+        abort_unless(
+            in_array(auth()->user()->role, [User::ROLE_ADMIN, User::ROLE_MANAGER], true),
+            403
+        );
     }
 }

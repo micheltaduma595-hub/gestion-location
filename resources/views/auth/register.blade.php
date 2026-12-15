@@ -5,7 +5,7 @@
                 <div class="card border-0 shadow-sm rounded-4">
                     <div class="card-body p-4">
                         <h3 class="fw-bold text-center mb-4 text-dark">
-                            <i class="bi bi-person-plus-fill text-primary"></i> Inscription d'un utilisateur
+                            Inscription d'un utilisateur
                         </h3>
 
                         <form method="POST" action="{{ route('register') }}">

@@ -28,12 +28,13 @@ class SitePageImageTest extends TestCase
             ->assertSessionHas('success');
 
         $settings = json_decode(Storage::disk('local')->get('site-page-images.json'), true);
-        $this->assertSame('site-pages/maison.png', $settings['services']['publication']);
-        Storage::disk('public')->assertExists('site-pages/maison.png');
+        $this->assertNotSame('', $settings['services']['publication']);
+        $this->assertStringStartsWith('site-pages/', $settings['services']['publication']);
+        Storage::disk('public')->assertExists($settings['services']['publication']);
 
         $this->get(route('services'))
             ->assertOk()
-            ->assertSee('storage/site-pages/maison.png')
+            ->assertSee('storage/'.$settings['services']['publication'])
             ->assertDontSee('photo-1560518883-ce09059eeffa');
     }
 

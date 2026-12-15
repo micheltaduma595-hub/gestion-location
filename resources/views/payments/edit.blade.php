@@ -4,7 +4,7 @@
             <div class="col-md-8">
                 <div class="card shadow-sm border-0">
                     <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
-                        <h4 class="mb-0"><i class="bi bi-pencil-square text-info"></i> Modifier le Paiement (Reçu : {{ $payment->reference_reçu }})</h4>
+                        <h4 class="mb-0">Modifier le Paiement (Reçu : {{ $payment->reference_reçu }})</h4>
                         <a href="{{ route('payments.index') }}" class="btn btn-outline-light btn-sm">
                             <i class="bi bi-arrow-left"></i> Retour
                         </a>

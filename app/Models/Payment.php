@@ -17,6 +17,8 @@ class Payment extends Model
         'month_covered',
         'payment_method',
         'reference_reçu',
+        'created_at',
+        'updated_at',
     ];
 
     /**

@@ -3,7 +3,7 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
                 <h2 class="fw-bold text-dark mb-1">
-                    <i class="bi bi-file-earmark-text text-primary me-2"></i>Contrats de bail
+                    Contrats de bail
                 </h2>
                 <p class="text-muted mb-0">Consultez et gérez les contrats de location.</p>
             </div>

@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <h1 class="h4 fw-bold text-dark mb-0">
-                <i class="bi bi-person-vcard text-primary me-2"></i>Annuaire des membres
+                Annuaire des membres
             </h1>
             @if(auth()->user()->role === \App\Models\User::ROLE_ADMIN)
                 <a href="{{ route('users.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">

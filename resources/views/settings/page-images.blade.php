@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h1 class="h3 fw-bold text-dark mb-0">
-            <i class="bi bi-images text-primary me-2"></i>Images des pages
+            Images des pages
         </h1>
     </x-slot>
 

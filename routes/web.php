@@ -1,27 +1,27 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\HouseController;
-use App\Http\Controllers\LocataireController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\PaymentController; 
-use App\Http\Controllers\LeaseController;
-use App\Http\Controllers\MaintenanceRequestController;
-use App\Http\Controllers\MemberController;
-use App\Http\Controllers\ReportController;
-use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinancialActivityController;
-use App\Http\Controllers\ContactController; // 👈 Importation du contrôleur de contact
-use App\Http\Controllers\SiteLogoController;
+use App\Http\Controllers\HouseController;
+use App\Http\Controllers\LeaseController;
+use App\Http\Controllers\LocataireController;
+use App\Http\Controllers\MaintenanceRequestController;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\SiteLogoController; // 👈 Importation du contrôleur de contact
 use App\Http\Controllers\SitePageImageController;
-use App\Support\SitePageImages;
+use App\Http\Controllers\UserController;
 use App\Models\House;
-use App\Models\User;
+use App\Support\SitePageImages;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $houses = House::where('status', 'disponible')->latest()->get();
+
     return view('welcome', compact('houses'));
 })->name('home');
 
@@ -57,6 +57,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/settings/logo', [SiteLogoController::class, 'edit'])->name('site-logo.edit');
     Route::post('/settings/logo', [SiteLogoController::class, 'update'])->name('site-logo.update');
+    Route::delete('/settings/logo', [SiteLogoController::class, 'destroy'])->name('site-logo.destroy');
     Route::get('/settings/page-images', [SitePageImageController::class, 'edit'])->name('site-page-images.edit');
     Route::post('/settings/page-images', [SitePageImageController::class, 'update'])->name('site-page-images.update');
 
@@ -96,7 +97,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/maintenance-requests', [MaintenanceRequestController::class, 'store'])->name('maintenance-requests.store');
     Route::patch('/maintenance-requests/{maintenanceRequest}', [MaintenanceRequestController::class, 'update'])->name('maintenance-requests.update');
     Route::delete('/maintenance-requests/{maintenanceRequest}', [MaintenanceRequestController::class, 'destroy'])->name('maintenance-requests.destroy');
-    
+
     // Route spécifique pour l'impression du reçu de loyer
     Route::get('payments/{payment}/receipt', [PaymentController::class, 'show'])->name('payments.receipt');
 });
