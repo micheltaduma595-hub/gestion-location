@@ -17,5 +17,6 @@ chown -R www-data:www-data storage bootstrap/cache
 
 php artisan storage:link --force
 php artisan migrate --force
+php artisan db:seed --class=RenderAdminSeeder --force
 
 exec apache2-foreground
