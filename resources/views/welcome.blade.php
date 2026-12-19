@@ -91,21 +91,20 @@
         .house-card {
             background: #ffffff;
             color: #333;
-            border-radius: 16px;
+            border-radius: 12px;
             overflow: hidden;
-            border: none;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
         }
         .house-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #ced4da;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.09);
         }
-        /* Hauteur fixe et homogène pour toutes les images de maisons */
         .house-img-container {
-            height: 210px;
+            height: 220px;
             overflow: hidden;
-            background-color: #eaeaea;
+            background-color: #f1f3f5;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -114,10 +113,6 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-        .house-card:hover .house-img-container img {
-            transform: scale(1.05);
         }
         .house-image-placeholder {
             width: 100%;
@@ -126,9 +121,12 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.4rem;
+            gap: 0.35rem;
             color: #6c757d;
-            background: #e9ecef;
+            background: #f1f3f5;
+        }
+        .house-description {
+            min-height: 3rem;
         }
     </style>
 </head>
@@ -211,55 +209,56 @@
     <!-- Section Catalogue des Maisons Disponibles -->
     <main class="container my-5 py-4">
         <div class="text-center mb-5">
-            <h2 class="fw-bold text-dark">Nos Maisons Disponibles</h2>
-            <p class="text-muted">Chaque maison est une nouvelle histoire à commencer. Découvrez les logements disponibles et trouvez celui qui vous ressemble.</p>
+            <h2 class="fw-bold text-dark">Logements disponibles</h2>
+            <p class="text-muted mx-auto" style="max-width: 680px;">Consultez les logements disponibles et comparez leur adresse, leur description et leur loyer mensuel.</p>
         </div>
 
         <div class="row g-4 justify-content-center">
             @forelse($houses as $house)
-                <div class="col-md-4 col-sm-6">
-                    <div class="house-card h-100 d-flex flex-column">
-                        <!-- Conteneur d'image avec dimensions fixes et propres -->
+                <div class="col-md-6 col-xl-4">
+                    <article class="house-card h-100 d-flex flex-column">
                         <div class="house-img-container">
                             @if($house->image_url)
                                 <img src="{{ $house->image_url }}" alt="Photo de {{ $house->title }}" loading="lazy">
                             @else
-                                <div class="house-image-placeholder" role="img" aria-label="Photo non disponible">
+                                <div class="house-image-placeholder" role="img" aria-label="Photo non disponible pour {{ $house->title }}">
                                     <i class="bi bi-house fs-1"></i>
                                     <span>Photo non disponible</span>
                                 </div>
                             @endif
                         </div>
-                        
+
                         <div class="p-4 d-flex flex-column flex-grow-1">
-                            <h4 class="fw-bold text-dark mb-2 fs-5">{{ $house->title }}</h4>
-                            <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill text-danger me-1"></i> {{ $house->address }}</p>
-                            
-                            <!-- 👈 Affichage de la description détaillée (limitée pour garder l'harmonie des cartes) -->
-                            <p class="text-secondary small mb-3">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <h3 class="h5 fw-bold text-dark mb-0">{{ $house->title }}</h3>
+                                <span class="badge rounded-pill text-bg-success">Disponible</span>
+                            </div>
+                            <p class="text-muted small mb-2">
+                                <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ $house->address }}
+                            </p>
+                            <p class="house-description text-secondary small mb-3">
                                 {{ Str::limit($house->description, 90) }}
                             </p>
-                            
-                            <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                                <div>
-                                    <span class="fw-bold text-success fs-5">{{ number_format($house->price, 2) }} $</span>
-                                    <small class="text-muted d-block" style="font-size: 0.75rem;">/ mois</small>
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center gap-3 pt-3 border-top">
+                                <div class="text-nowrap">
+                                    <span class="fw-bold text-success fs-5">{{ number_format($house->price, 2, ',', ' ') }} $</span>
+                                    <small class="text-muted d-block">par mois</small>
                                 </div>
 
-                                <!-- Gestion dynamique du bouton selon l'authentification -->
                                 @auth
                                     <form action="{{ route('houses.client.choisir', $house->id) }}" method="POST">
                                         @csrf
-                                        <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold shadow-sm">
+                                        <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">
                                             Choisir ce bien
                                         </button>
                                     </form>
                                 @else
-                                    <a href="{{ route('login') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">Louer ce bien</a>
+                                    <a href="{{ route('login') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">Se connecter</a>
                                 @endauth
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             @empty
                 <div class="col-12 text-center py-5">

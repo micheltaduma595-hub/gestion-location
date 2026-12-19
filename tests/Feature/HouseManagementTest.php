@@ -53,6 +53,9 @@ class HouseManagementTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
+            ->assertSee('Logements disponibles')
+            ->assertSee('Consultez les logements disponibles')
+            ->assertSee('Disponible')
             ->assertSee('Photo non disponible')
             ->assertDontSee('photo-1568605117036-5fe5e7bab0b7');
     }
