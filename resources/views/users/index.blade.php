@@ -52,6 +52,7 @@
                             <table class="table table-hover align-middle">
                                 <thead class="table-light">
                                     <tr>
+                                        <th>Code utilisateur</th>
                                         <th>Nom</th>
                                         <th class="text-end">Actions</th>
                                     </tr>
@@ -59,6 +60,7 @@
                                 <tbody>
                                     @foreach($users as $user)
                                         <tr>
+                                            <td>{{ $user->id }}</td>
                                             <td>
                                                 <a href="{{ route('users.show', $user) }}" class="compact-record-name text-decoration-none">
                                                     {{ $user->name }}

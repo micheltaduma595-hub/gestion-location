@@ -65,6 +65,8 @@ class UserRoleManagementTest extends TestCase
         $this->actingAs($admin)
             ->get(route('users.index'))
             ->assertOk()
+            ->assertSee('Code utilisateur')
+            ->assertSee('>'.$tenant->id.'</td>', false)
             ->assertSee('Locataire Exemple')
             ->assertSee('href="'.route('users.show', $tenant).'"', false)
             ->assertDontSee('Architecte')
@@ -72,6 +74,8 @@ class UserRoleManagementTest extends TestCase
 
         $this->get(route('users.show', $tenant))
             ->assertOk()
+            ->assertSee('Code utilisateur')
+            ->assertSee('>'.$tenant->id.'</dd>', false)
             ->assertSee('locataire@example.com')
             ->assertSee('Architecte')
             ->assertSee('11/04/2025')

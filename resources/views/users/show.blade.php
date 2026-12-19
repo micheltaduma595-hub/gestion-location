@@ -27,6 +27,9 @@
                     </form>
                 @endif
                 <dl class="row mb-0">
+                    <dt class="col-sm-4">Code utilisateur</dt>
+                    <dd class="col-sm-8">{{ $user->id }}</dd>
+
                     <dt class="col-sm-4">Adresse e-mail</dt>
                     <dd class="col-sm-8">{{ $user->email }}</dd>
 
