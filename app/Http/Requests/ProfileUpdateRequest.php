@@ -19,7 +19,7 @@ class ProfileUpdateRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
-            'profile_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
+            'profile_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'email' => [
                 'required',
                 'string',
@@ -34,10 +34,10 @@ class ProfileUpdateRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'profile_photo.uploaded' => 'La photo n’a pas pu être téléversée. Elle doit peser au maximum 8 Mo. Vérifiez aussi les limites de téléversement PHP.',
+            'profile_photo.uploaded' => 'La photo n’a pas pu être téléversée. Elle doit peser au maximum 5 Mo. Vérifiez aussi les limites de téléversement PHP.',
             'profile_photo.image' => 'Le fichier choisi doit être une image valide.',
             'profile_photo.mimes' => 'La photo doit être au format JPG, PNG ou WEBP.',
-            'profile_photo.max' => 'La photo ne peut pas dépasser 8 Mo.',
+            'profile_photo.max' => 'La photo ne peut pas dépasser 5 Mo.',
         ];
     }
 }

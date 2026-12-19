@@ -16,7 +16,7 @@
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-body p-4 p-md-5">
                 <h2 class="h5 fw-bold mb-2">Personnalisez votre logo</h2>
-                <p class="text-muted mb-4">Choisissez une image sur votre ordinateur. Vous pourrez la remplacer à tout moment. Formats acceptés : JPG, PNG ou WEBP (2 Mo maximum).</p>
+                <p class="text-muted mb-4">Choisissez une image sur votre ordinateur. Vous pourrez la remplacer à tout moment. Formats acceptés : JPG, PNG ou WEBP (5 Mo maximum).</p>
 
                 <div class="mb-4">
                     <div class="text-muted small fw-semibold mb-2">Aperçu actuel</div>

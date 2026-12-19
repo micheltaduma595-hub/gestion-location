@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Support\SiteLogo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -51,5 +52,36 @@ class SiteLogoTest extends TestCase
             ->assertSee('Paramètres de l’application')
             ->assertSee('Réclamations / Maintenance')
             ->assertDontSee('alt="Logo du site"', false);
+    }
+
+    public function test_manager_can_upload_logo_up_to_5_mb(): void
+    {
+        Storage::fake('local');
+        Storage::fake('public');
+        $manager = User::factory()->create(['role' => User::ROLE_MANAGER]);
+
+        $this->actingAs($manager)
+            ->post(route('site-logo.update'), [
+                'logo' => UploadedFile::fake()->image('site-logo.png')->size(5120),
+            ])
+            ->assertRedirect(route('site-logo.edit'))
+            ->assertSessionHasNoErrors();
+
+        $logoPath = SiteLogo::path();
+        $this->assertNotNull($logoPath);
+        Storage::disk('public')->assertExists($logoPath);
+    }
+
+    public function test_logo_over_5_mb_is_rejected(): void
+    {
+        $manager = User::factory()->create(['role' => User::ROLE_MANAGER]);
+
+        $this->actingAs($manager)
+            ->from(route('site-logo.edit'))
+            ->post(route('site-logo.update'), [
+                'logo' => UploadedFile::fake()->image('large-logo.png')->size(5121),
+            ])
+            ->assertRedirect(route('site-logo.edit'))
+            ->assertSessionHasErrors(['logo']);
     }
 }

@@ -34,7 +34,10 @@ class SiteLogoController extends Controller
         }
 
         $validated = $request->validate([
-            'logo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'logo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ], [
+            'logo.max' => 'Le logo ne peut pas dépasser 5 Mo.',
+            'logo.uploaded' => 'Le logo n’a pas pu être téléversé. Il doit peser au maximum 5 Mo. Vérifiez les limites de téléversement PHP.',
         ]);
 
         $previousLogo = SiteLogo::path();
@@ -79,7 +82,7 @@ class SiteLogoController extends Controller
     private function uploadErrorMessage(?UploadedFile $logo): string
     {
         return match ($logo?->getError()) {
-            UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Le fichier dépasse la taille maximale autorisée par PHP. Choisissez une image plus petite ou augmentez les limites de téléversement PHP.',
+            UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Le logo doit peser au maximum 5 Mo. Vérifiez également les limites de téléversement PHP.',
             UPLOAD_ERR_PARTIAL => 'Le téléversement du logo a été interrompu. Veuillez réessayer.',
             UPLOAD_ERR_NO_FILE => 'Aucun fichier n’a été reçu. Choisissez une image puis réessayez.',
             UPLOAD_ERR_NO_TMP_DIR => 'Le dossier temporaire des téléversements PHP est introuvable. Vérifiez la configuration de PHP.',

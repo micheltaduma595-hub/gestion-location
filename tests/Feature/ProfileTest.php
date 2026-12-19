@@ -63,7 +63,7 @@ class ProfileTest extends TestCase
             ->patch('/profile', [
                 'name' => $user->name,
                 'email' => $user->email,
-                'profile_photo' => UploadedFile::fake()->image('profile.png'),
+                'profile_photo' => UploadedFile::fake()->image('profile.png')->size(5120),
             ])
             ->assertSessionHasNoErrors()
             ->assertRedirect('/profile');
@@ -94,6 +94,23 @@ class ProfileTest extends TestCase
                 'name' => $user->name,
                 'email' => $user->email,
                 'profile_photo' => UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
+            ])
+            ->assertRedirect('/profile')
+            ->assertSessionHasErrors(['profile_photo']);
+
+        $this->assertNull($user->fresh()->profile_photo_path);
+    }
+
+    public function test_profile_photo_over_5_mb_is_rejected(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->from('/profile')
+            ->patch('/profile', [
+                'name' => $user->name,
+                'email' => $user->email,
+                'profile_photo' => UploadedFile::fake()->image('large-profile.png')->size(5121),
             ])
             ->assertRedirect('/profile')
             ->assertSessionHasErrors(['profile_photo']);
