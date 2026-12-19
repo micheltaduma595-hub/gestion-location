@@ -26,6 +26,15 @@ class AuthenticationTest extends TestCase
             ->assertSee('Mot de passe oublié ?');
     }
 
+    public function test_login_form_uses_https_when_render_forwards_a_secure_request(): void
+    {
+        $this->get('/login', [
+            'X-Forwarded-Proto' => 'https',
+            'X-Forwarded-Host' => 'gestion-location-th4b.onrender.com',
+        ])->assertOk()
+            ->assertSee('action="https://gestion-location-th4b.onrender.com/login"', false);
+    }
+
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
         $user = User::factory()->create();

@@ -11,6 +11,8 @@ services:
     envVars:
       - key: APP_NAME
         value: GestionLoyer
+      - key: APP_URL
+        value: https://gestion-location-th4b.onrender.com
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
