@@ -17,13 +17,12 @@ class HouseController extends Controller
     {
         $this->authorizeStaff();
 
-        $houses = House::with('user')
-            ->whereNull('locataire_id')
-            ->whereDoesntHave('leases', fn ($query) => $query->where('status', 'actif'))
-            ->latest()
-            ->get();
+        $houses = House::latest()->get();
+        $totalHouses = $houses->count();
+        $availableHouses = $houses->where('status', 'disponible')->count();
+        $rentedHouses = $houses->where('status', 'louee')->count();
 
-        return view('welcome', compact('houses'));
+        return view('houses.index', compact('houses', 'totalHouses', 'availableHouses', 'rentedHouses'));
     }
 
     // Afficher le formulaire de création (réservé au gestionnaire/admin)
@@ -67,7 +66,7 @@ class HouseController extends Controller
             'status' => 'disponible',
         ]);
 
-        return redirect()->route('dashboard')->with('success', 'Maison publiée avec succès !');
+        return redirect()->route('houses.index')->with('success', 'Maison publiée avec succès !');
     }
 
     // Afficher les détails d'une maison
@@ -121,7 +120,7 @@ class HouseController extends Controller
         ]);
         $house->syncOccupancyStatus();
 
-        return redirect()->route('dashboard')->with('success', 'Maison mise à jour avec succès !');
+        return redirect()->route('houses.index')->with('success', 'Maison mise à jour avec succès !');
     }
 
     // Supprimer une maison
@@ -135,7 +134,7 @@ class HouseController extends Controller
 
         $house->delete();
 
-        return redirect()->route('dashboard')->with('success', 'Maison supprimée avec succès !');
+        return redirect()->route('houses.index')->with('success', 'Maison supprimée avec succès !');
     }
 
     // Permet à un client connecté de choisir une maison depuis l'accueil

@@ -97,10 +97,12 @@
                                     @foreach($houses as $house)
                                         <tr>
                                             <td>
-                                                @if($house->image)
-                                                    <img src="{{ asset('storage/' . $house->image) }}" alt="House Image" class="rounded" style="width: 50px; height: 50px; object-fit: cover;">
+                                                @if($house->image_url)
+                                                    <img src="{{ $house->image_url }}" alt="Photo de {{ $house->title }}" class="rounded" style="width: 56px; height: 56px; object-fit: cover;">
                                                 @else
-                                                    <span class="badge bg-secondary">Aucune</span>
+                                                    <span class="d-inline-flex align-items-center justify-content-center rounded bg-light text-secondary" role="img" aria-label="Photo non disponible" style="width: 56px; height: 56px;">
+                                                        <i class="bi bi-house fs-4"></i>
+                                                    </span>
                                                 @endif
                                             </td>
                                             <td><strong>{{ $house->title }}</strong></td>

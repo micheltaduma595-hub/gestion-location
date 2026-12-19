@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class House extends Model
 {
@@ -57,5 +58,14 @@ class House extends Model
         if ($this->status !== $status) {
             $this->updateQuietly(['status' => $status]);
         }
+    }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        if (! $this->image || ! Storage::disk('public')->exists($this->image)) {
+            return null;
+        }
+
+        return Storage::disk('public')->url($this->image);
     }
 }

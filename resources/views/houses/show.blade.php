@@ -10,16 +10,17 @@
 <body class="bg-light">
     <div class="container my-5">
         <div class="mb-4">
-            <a href="{{ route('welcome') }}" class="btn btn-outline-dark btn-sm">&larr; Retour à l'accueil</a>
+            <a href="{{ route('houses.index') }}" class="btn btn-outline-dark btn-sm">&larr; Retour à la gestion des maisons</a>
         </div>
 
         <div class="row g-5">
             <div class="col-md-7">
-                @if($house->image)
-                    <img src="{{ asset('storage/' . $house->image) }}" class="img-fluid rounded-4 shadow-sm w-100" style="max-height: 340px; object-fit: cover;" alt="Maison">
+                @if($house->image_url)
+                    <img src="{{ $house->image_url }}" class="img-fluid rounded-4 shadow-sm w-100" style="max-height: 340px; object-fit: cover;" alt="Photo de {{ $house->title }}">
                 @else
-                    <div class="bg-secondary text-white rounded-4 d-flex align-items-center justify-content-center" style="height: 300px;">
-                        <span>Aucune image disponible</span>
+                    <div class="bg-body-secondary text-secondary rounded-4 d-flex flex-column align-items-center justify-content-center gap-2" role="img" aria-label="Photo non disponible" style="height: 300px;">
+                        <i class="bi bi-house fs-1"></i>
+                        <span>Photo non disponible</span>
                     </div>
                 @endif
                 <div class="mt-4 bg-white p-4 rounded-4 shadow-sm border">

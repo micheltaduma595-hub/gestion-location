@@ -106,6 +106,9 @@
             height: 210px;
             overflow: hidden;
             background-color: #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .house-img-container img {
             width: 100%;
@@ -115,6 +118,17 @@
         }
         .house-card:hover .house-img-container img {
             transform: scale(1.05);
+        }
+        .house-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            color: #6c757d;
+            background: #e9ecef;
         }
     </style>
 </head>
@@ -207,10 +221,13 @@
                     <div class="house-card h-100 d-flex flex-column">
                         <!-- Conteneur d'image avec dimensions fixes et propres -->
                         <div class="house-img-container">
-                            @if($house->image)
-                                <img src="{{ asset('storage/' . $house->image) }}" alt="{{ $house->title }}">
+                            @if($house->image_url)
+                                <img src="{{ $house->image_url }}" alt="Photo de {{ $house->title }}" loading="lazy">
                             @else
-                                <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80" alt="Maison par défaut">
+                                <div class="house-image-placeholder" role="img" aria-label="Photo non disponible">
+                                    <i class="bi bi-house fs-1"></i>
+                                    <span>Photo non disponible</span>
+                                </div>
                             @endif
                         </div>
                         
