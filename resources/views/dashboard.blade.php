@@ -76,7 +76,7 @@
                             Vos dernières maisons publiées
                         </h5>
                         <a href="{{ route('houses.index') }}" class="btn btn-outline-primary btn-sm">
-                            Voir toutes les maisons <i class="bi bi-arrow-right ms-1"></i>
+                            Voir toutes les maisons
                         </a>
                     </div>
 

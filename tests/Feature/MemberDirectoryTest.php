@@ -53,6 +53,8 @@ class MemberDirectoryTest extends TestCase
         $this->actingAs($manager)
             ->get(route('dashboard'))
             ->assertOk()
+            ->assertSee('Voir toutes les maisons')
+            ->assertDontSee('bi-arrow-right', false)
             ->assertSee('href="'.route('members.index').'"', false);
 
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
