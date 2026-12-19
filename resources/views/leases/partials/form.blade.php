@@ -26,7 +26,7 @@
         <option value="">Sélectionner un logement</option>
         @foreach($houses as $house)
             <option value="{{ $house->id }}" @selected((string) old('house_id', $lease->house_id) === (string) $house->id)>
-                {{ $house->title }} — {{ $house->address }}
+                {{ $house->title }} · {{ $house->address }}
             </option>
         @endforeach
     </select>
@@ -39,7 +39,7 @@
         <option value="">Sélectionner un locataire</option>
         @foreach($clients as $client)
             <option value="{{ $client->id }}" @selected((string) old('client_id', $lease->client_id) === (string) $client->id)>
-                {{ $client->name }} — {{ $client->email }}
+                {{ $client->name }} · {{ $client->email }}
             </option>
         @endforeach
     </select>

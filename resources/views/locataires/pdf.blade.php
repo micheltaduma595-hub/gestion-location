@@ -45,7 +45,7 @@
     </table>
 
     <h1>Liste des locataires</h1>
-    <div class="generated">Générée le {{ $dateGeneration }} — {{ $locataires->count() }} locataire(s)</div>
+    <div class="generated">Générée le {{ $dateGeneration }}. Nombre de locataires : {{ $locataires->count() }}.</div>
 
     <table>
         <thead>

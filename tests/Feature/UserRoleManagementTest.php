@@ -135,7 +135,7 @@ class UserRoleManagementTest extends TestCase
 
         $this->get(route('users.show', $newTenant))
             ->assertOk()
-            ->assertSee('Nouveau — rôle à attribuer');
+            ->assertSee('Nouveau : rôle à attribuer');
 
         $this->put(route('users.update', $newTenant), [
             'name' => $newTenant->name,
@@ -155,7 +155,7 @@ class UserRoleManagementTest extends TestCase
 
         $this->get(route('users.show', $newTenant))
             ->assertOk()
-            ->assertDontSee('Nouveau — rôle à attribuer');
+            ->assertDontSee('Nouveau : rôle à attribuer');
     }
 
     public function test_admin_can_mark_a_tenant_role_as_reviewed_without_changing_it(): void

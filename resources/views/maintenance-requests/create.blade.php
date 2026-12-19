@@ -28,7 +28,7 @@
                                     <option value="">Non précisé</option>
                                     @foreach($houses as $house)
                                         <option value="{{ $house->id }}" @selected((string) old('house_id') === (string) $house->id)>
-                                            {{ $house->title }} — {{ $house->address }}
+                                            {{ $house->title }} · {{ $house->address }}
                                         </option>
                                     @endforeach
                                 </select>

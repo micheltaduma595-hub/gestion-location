@@ -199,7 +199,7 @@
                         </div>
                         <div class="text-md-end">
                             <span class="badge text-bg-success">{{ ucfirst($lease->status) }}</span>
-                            <div class="small text-muted mt-1">{{ $lease->start_date }} – {{ $lease->end_date }}</div>
+                            <div class="small text-muted mt-1">{{ $lease->start_date }} au {{ $lease->end_date }}</div>
                         </div>
                     </div>
                 @endforeach

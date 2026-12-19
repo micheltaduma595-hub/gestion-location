@@ -15,7 +15,7 @@
             <div class="card-body p-4">
                 <h3 class="fw-bold mb-4">{{ $user->name }}</h3>
                 @if($user->role === \App\Models\User::ROLE_TENANT && is_null($user->role_reviewed_at))
-                    <div class="alert alert-warning">Nouveau — rôle à attribuer</div>
+                    <div class="alert alert-warning">Nouveau : rôle à attribuer</div>
                 @endif
                 @if($user->login_locked_at)
                     <div class="alert alert-danger">Compte bloqué</div>

@@ -159,7 +159,7 @@
                                     </td>
                                     <td>{{ $payment->month_covered }}</td>
                                     <td><span class="badge text-bg-info">{{ $payment->payment_method }}</span></td>
-                                    <td class="compact-record-name">{{ $payment->user?->name ?? '—' }}</td>
+                                    <td class="compact-record-name">{{ $payment->user?->name ?? 'Non attribué' }}</td>
                                     <td class="text-end text-nowrap fw-bold text-success">{{ number_format($payment->amount, 2, ',', ' ') }} $</td>
                                     <td class="text-end">
                                         <div class="d-inline-flex gap-1">

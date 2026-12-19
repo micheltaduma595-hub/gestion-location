@@ -40,7 +40,7 @@
         <div class="mb-3">
             <label for="profile_photo" class="form-label fw-semibold">Photo de profil</label>
             <input id="profile_photo" name="profile_photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="form-control @error('profile_photo') is-invalid @enderror">
-            <div class="form-text">Formats JPG, PNG ou WEBP — 5 Mo maximum.</div>
+            <div class="form-text">Formats JPG, PNG ou WEBP. Taille maximale : 5 Mo.</div>
             @error('profile_photo') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
 

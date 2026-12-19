@@ -104,7 +104,7 @@
                                     $otherHeight = $month['other_income'] > 0 ? max(3, $month['other_income'] / $chartMax * 100) : 0;
                                     $expenseHeight = $month['expenses'] > 0 ? max(3, $month['expenses'] / $chartMax * 100) : 0;
                                 @endphp
-                                <div class="d-flex flex-column align-items-center flex-grow-1 h-100 justify-content-end" title="{{ $month['label'] }} — Loyers : {{ number_format($month['rent'], 2, ',', ' ') }} $, autres revenus : {{ number_format($month['other_income'], 2, ',', ' ') }} $, dépenses : {{ number_format($month['expenses'], 2, ',', ' ') }} $">
+                                <div class="d-flex flex-column align-items-center flex-grow-1 h-100 justify-content-end" title="{{ $month['label'] }} | Loyers : {{ number_format($month['rent'], 2, ',', ' ') }} $, autres revenus : {{ number_format($month['other_income'], 2, ',', ' ') }} $, dépenses : {{ number_format($month['expenses'], 2, ',', ' ') }} $">
                                     <div class="d-flex align-items-end justify-content-center gap-1 w-100 flex-grow-1">
                                         <div class="bg-success rounded-top" style="width: 22%; height: {{ $rentHeight }}%"></div>
                                         <div class="bg-primary rounded-top" style="width: 22%; height: {{ $otherHeight }}%"></div>
