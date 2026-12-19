@@ -12,6 +12,7 @@ class ApplicationSettingsTest extends TestCase
 
     public function test_manager_can_open_the_application_settings_hub(): void
     {
+        config(['app.name' => 'GestionLoyer']);
         $manager = User::factory()->create([
             'name' => 'Gestionnaire Test',
             'email' => 'gestionnaire@example.com',
@@ -24,6 +25,8 @@ class ApplicationSettingsTest extends TestCase
             ->assertSee('Paramètres de l’application')
             ->assertSee('Logo du site')
             ->assertSee(route('site-logo.edit'))
+            ->assertSee('GestionLoyer')
+            ->assertDontSee('Laravel')
             ->assertSee('Images des pages')
             ->assertSee(route('site-page-images.edit'))
             ->assertSee('Gestionnaire Test')

@@ -88,3 +88,11 @@ Le dépôt contient un Blueprint Render (`render.yaml`) et un Dockerfile pour d�
 4. Lancez le déploiement. Render génère `APP_KEY`, relie PostgreSQL, exécute les migrations et crée le compte administrateur initial.
 
 Cette configuration est destinée à une démonstration : le service gratuit s’endort après 15 minutes d’inactivité, les fichiers téléversés peuvent être perdus au redémarrage, et la base PostgreSQL gratuite expire après 30 jours. Les données existantes ne sont pas importées.
+
+## Assistant locatif
+
+L’assistant public répond aux questions générales sur la recherche et la gestion locative. Il ne consulte pas les données des locataires, les paiements ou la disponibilité des maisons. Il envoie la question saisie à l’API OpenAI ; ne partagez donc pas de données personnelles ou bancaires.
+
+Pour l’activer, créez une clé API OpenAI et ajoutez `OPENAI_API_KEY` dans les variables d’environnement de Render. Vous pouvez aussi définir `OPENAI_MODEL` (par défaut `gpt-4o-mini`). Ne placez jamais la clé dans Git ou dans le navigateur. Les appels sont limités à cinq par minute et par adresse IP ; l’utilisation de l’API peut entraîner des frais selon le compte OpenAI.
+
+Cet assistant n’empêche pas Render Free d’endormir le service après 15 minutes sans trafic. Pour que le site reste disponible sans délai de réveil, il faut utiliser un service Render payant qui ne s’endort pas.

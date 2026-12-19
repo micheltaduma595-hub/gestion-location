@@ -27,7 +27,7 @@
                             <div class="mb-3">
                                 <label for="locataire_id" class="form-label fw-bold">Locataire <span class="text-danger">*</span></label>
                                 <select name="locataire_id" id="locataire_id" class="form-select" required>
-                                    <option value="">-- Sélectionner un locataire --</option>
+                                    <option value="">Sélectionner un locataire</option>
                                     @foreach($locataires as $locataire)
                                         <option value="{{ $locataire->id }}">
                                             {{ implode(' ', array_filter([$locataire->nom, $locataire->postnom, $locataire->prenom])) }} (Tél: {{ $locataire->telephone }})
@@ -40,7 +40,7 @@
                             <div class="mb-3">
                                 <label for="house_id" class="form-label fw-bold">Maison concernée <span class="text-danger">*</span></label>
                                 <select name="house_id" id="house_id" class="form-select" required>
-                                    <option value="">-- Sélectionner une maison louée --</option>
+                                    <option value="">Sélectionner une maison louée</option>
                                     @foreach($houses as $house)
                                         <option value="{{ $house->id }}">
                                             {{ $house->title }} - {{ $house->price }} $ / mois ({{ $house->address }})

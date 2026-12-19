@@ -17,7 +17,7 @@
                                 <div class="mb-4">
                                     <label for="house_id" class="form-label fw-bold">Sélectionner une maison disponible</label>
                                     <select name="house_id" id="house_id" class="form-select @error('house_id') is-invalid @enderror" required>
-                                        <option value="">-- Choisir une maison --</option>
+                                        <option value="">Choisir une maison</option>
                                         @foreach($maisonsDisponibles as $maison)
                                             <option value="{{ $maison->id }}">
                                                 {{ $maison->title }} - {{ $maison->address }} ({{ number_format($maison->price, 0, ',', ' ') }} $ / mois)

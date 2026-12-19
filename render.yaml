@@ -9,6 +9,8 @@ services:
     healthCheckPath: /up
     initialDeployHook: php artisan db:seed --class=RenderAdminSeeder --force
     envVars:
+      - key: APP_NAME
+        value: GestionLoyer
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
@@ -46,6 +48,8 @@ services:
       - key: MAIL_FROM_ADDRESS
         sync: false
       - key: MAIL_CONTACT_ADDRESS
+        sync: false
+      - key: OPENAI_API_KEY
         sync: false
       - key: MAIL_FROM_NAME
         value: Gestion Loyer

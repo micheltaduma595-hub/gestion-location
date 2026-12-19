@@ -10,6 +10,7 @@ use App\Http\Controllers\MaintenanceRequestController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RentalAssistantController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SiteLogoController; // 👈 Importation du contrôleur de contact
@@ -37,6 +38,9 @@ Route::get('/apropos', function () {
 // 👇 Routes pour la page de contact et le traitement du formulaire (GET et POST)
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
+Route::post('/assistant-locatif', RentalAssistantController::class)
+    ->middleware('throttle:5,1')
+    ->name('rental-assistant.ask');
 
 // Tableau de bord redirigé vers le DashboardController
 Route::get('/dashboard', [DashboardController::class, 'index'])
