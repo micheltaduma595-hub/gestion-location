@@ -97,22 +97,25 @@
 
         /* Style professionnel pour les cartes de maisons */
         .house-card {
-            background: #ffffff;
-            color: #333;
+            background: linear-gradient(145deg, #10264a 0%, #173868 100%);
+            color: #fff;
             border-radius: 12px;
             overflow: hidden;
-            border: 1px solid #e9ecef;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
             transition: box-shadow 0.2s ease, border-color 0.2s ease;
         }
         .house-card:hover {
-            border-color: #ced4da;
-            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.09);
+            border-color: rgba(255, 255, 255, 0.24);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.32);
+        }
+        .house-card .border-top {
+            border-color: rgba(255, 255, 255, 0.2) !important;
         }
         .house-img-container {
             height: 220px;
             overflow: hidden;
-            background-color: #f1f3f5;
+            background-color: #10264a;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -130,8 +133,13 @@
             align-items: center;
             justify-content: center;
             gap: 0.35rem;
-            color: #6c757d;
-            background: #f1f3f5;
+            color: rgba(255, 255, 255, 0.7);
+            background: linear-gradient(135deg, #10264a 0%, #173868 100%);
+        }
+        .empty-houses {
+            color: #fff;
+            background: rgba(11, 28, 60, 0.85);
+            border-color: rgba(255, 255, 255, 0.15) !important;
         }
         .house-description {
             min-height: 3rem;
@@ -239,20 +247,20 @@
 
                             <div class="p-4 d-flex flex-column flex-grow-1">
                                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                    <h3 class="h5 fw-bold text-dark mb-0">{{ $house->title }}</h3>
+                                    <h3 class="h5 fw-bold text-white mb-0">{{ $house->title }}</h3>
                                     <span class="badge rounded-pill text-bg-success">Disponible</span>
                                 </div>
-                                <p class="text-muted small mb-2">
+                                <p class="text-white-50 small mb-2">
                                     <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ $house->address }}
                                 </p>
-                                <p class="house-description text-secondary small mb-3">
+                                <p class="house-description text-white-50 small mb-3">
                                     {{ Str::limit($house->description, 90) }}
                                 </p>
 
                                 <div class="mt-auto d-flex justify-content-between align-items-center gap-3 pt-3 border-top">
                                     <div class="text-nowrap">
                                         <span class="fw-bold text-success fs-5">{{ number_format($house->price, 2, ',', ' ') }} $</span>
-                                        <small class="text-muted d-block">par mois</small>
+                                        <small class="text-white-50 d-block">par mois</small>
                                     </div>
 
                                     @auth
@@ -271,9 +279,9 @@
                     </div>
                 @empty
                     <div class="col-12 text-center py-5">
-                        <div class="p-4 bg-white shadow-sm rounded-4 d-inline-block border">
-                            <i class="bi bi-house-slash fs-1 text-muted mb-2 d-block"></i>
-                            <p class="text-muted mb-0">Aucune maison disponible pour le moment. Revenez un peu plus tard !</p>
+                        <div class="empty-houses p-4 shadow-sm rounded-4 d-inline-block border">
+                            <i class="bi bi-house-slash fs-1 text-white-50 mb-2 d-block"></i>
+                            <p class="text-white-50 mb-0">Aucune maison disponible pour le moment. Revenez un peu plus tard !</p>
                         </div>
                     </div>
                 @endforelse
