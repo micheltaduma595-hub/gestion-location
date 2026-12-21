@@ -13,7 +13,15 @@
     
     <style>
         body {
-            background-color: #f8f9fa;
+            background: linear-gradient(135deg, #0b1c3c 0%, #173868 50%, #1e4b87 100%);
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .catalogue-section {
+            background: linear-gradient(135deg, #0b1c3c 0%, #173868 50%, #1e4b87 100%);
         }
 
         /* Section Héro Plein Écran avec diaporama d'arrière-plan */
@@ -207,72 +215,74 @@
     </header>
 
     <!-- Section Catalogue des Maisons Disponibles -->
-    <main class="container my-5 py-4">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold text-dark">Logements disponibles</h2>
-            <p class="text-muted mx-auto" style="max-width: 680px;">Consultez les logements disponibles et comparez leur adresse, leur description et leur loyer mensuel.</p>
-        </div>
+    <main class="catalogue-section flex-grow-1">
+        <div class="container my-5 py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-white">Logements disponibles</h2>
+                <p class="text-white-50 mx-auto" style="max-width: 680px;">Consultez les logements disponibles et comparez leur adresse, leur description et leur loyer mensuel.</p>
+            </div>
 
-        <div class="row g-4 justify-content-center">
-            @forelse($houses as $house)
-                <div class="col-md-6 col-xl-4">
-                    <article class="house-card h-100 d-flex flex-column">
-                        <div class="house-img-container">
-                            @if($house->image_url)
-                                <img src="{{ $house->image_url }}" alt="Photo de {{ $house->title }}" loading="lazy">
-                            @else
-                                <div class="house-image-placeholder" role="img" aria-label="Photo non disponible pour {{ $house->title }}">
-                                    <i class="bi bi-house fs-1"></i>
-                                    <span>Photo non disponible</span>
-                                </div>
-                            @endif
-                        </div>
-
-                        <div class="p-4 d-flex flex-column flex-grow-1">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h5 fw-bold text-dark mb-0">{{ $house->title }}</h3>
-                                <span class="badge rounded-pill text-bg-success">Disponible</span>
-                            </div>
-                            <p class="text-muted small mb-2">
-                                <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ $house->address }}
-                            </p>
-                            <p class="house-description text-secondary small mb-3">
-                                {{ Str::limit($house->description, 90) }}
-                            </p>
-
-                            <div class="mt-auto d-flex justify-content-between align-items-center gap-3 pt-3 border-top">
-                                <div class="text-nowrap">
-                                    <span class="fw-bold text-success fs-5">{{ number_format($house->price, 2, ',', ' ') }} $</span>
-                                    <small class="text-muted d-block">par mois</small>
-                                </div>
-
-                                @auth
-                                    <form action="{{ route('houses.client.choisir', $house->id) }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">
-                                            Choisir ce bien
-                                        </button>
-                                    </form>
+            <div class="row g-4 justify-content-center">
+                @forelse($houses as $house)
+                    <div class="col-md-6 col-xl-4">
+                        <article class="house-card h-100 d-flex flex-column">
+                            <div class="house-img-container">
+                                @if($house->image_url)
+                                    <img src="{{ $house->image_url }}" alt="Photo de {{ $house->title }}" loading="lazy">
                                 @else
-                                    <a href="{{ route('login') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">Se connecter</a>
-                                @endauth
+                                    <div class="house-image-placeholder" role="img" aria-label="Photo non disponible pour {{ $house->title }}">
+                                        <i class="bi bi-house fs-1"></i>
+                                        <span>Photo non disponible</span>
+                                    </div>
+                                @endif
                             </div>
-                        </div>
-                    </article>
-                </div>
-            @empty
-                <div class="col-12 text-center py-5">
-                    <div class="p-4 bg-white shadow-sm rounded-4 d-inline-block border">
-                        <i class="bi bi-house-slash fs-1 text-muted mb-2 d-block"></i>
-                        <p class="text-muted mb-0">Aucune maison disponible pour le moment. Revenez un peu plus tard !</p>
+
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <h3 class="h5 fw-bold text-dark mb-0">{{ $house->title }}</h3>
+                                    <span class="badge rounded-pill text-bg-success">Disponible</span>
+                                </div>
+                                <p class="text-muted small mb-2">
+                                    <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ $house->address }}
+                                </p>
+                                <p class="house-description text-secondary small mb-3">
+                                    {{ Str::limit($house->description, 90) }}
+                                </p>
+
+                                <div class="mt-auto d-flex justify-content-between align-items-center gap-3 pt-3 border-top">
+                                    <div class="text-nowrap">
+                                        <span class="fw-bold text-success fs-5">{{ number_format($house->price, 2, ',', ' ') }} $</span>
+                                        <small class="text-muted d-block">par mois</small>
+                                    </div>
+
+                                    @auth
+                                        <form action="{{ route('houses.client.choisir', $house->id) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">
+                                                Choisir ce bien
+                                            </button>
+                                        </form>
+                                    @else
+                                        <a href="{{ route('login') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">Se connecter</a>
+                                    @endauth
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                </div>
-            @endforelse
+                @empty
+                    <div class="col-12 text-center py-5">
+                        <div class="p-4 bg-white shadow-sm rounded-4 d-inline-block border">
+                            <i class="bi bi-house-slash fs-1 text-muted mb-2 d-block"></i>
+                            <p class="text-muted mb-0">Aucune maison disponible pour le moment. Revenez un peu plus tard !</p>
+                        </div>
+                    </div>
+                @endforelse
+            </div>
         </div>
     </main>
 
     <!-- Pied de page -->
-    <footer class="bg-dark text-white text-center py-4 mt-auto border-top">
+    <footer class="text-white text-center py-4 mt-auto border-top border-secondary opacity-75">
         <div class="container">
             <p class="mb-0 text-white-50 small">&copy; 2026 GestionLoyer Tous droits réservés.</p>
         </div>

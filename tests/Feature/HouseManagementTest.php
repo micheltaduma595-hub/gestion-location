@@ -53,6 +53,8 @@ class HouseManagementTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
+            ->assertSee('linear-gradient(135deg, #0b1c3c 0%, #173868 50%, #1e4b87 100%)')
+            ->assertSee('class="catalogue-section flex-grow-1"', false)
             ->assertSee('Logements disponibles')
             ->assertSee('Consultez les logements disponibles')
             ->assertSee('Disponible')
