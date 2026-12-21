@@ -27,11 +27,11 @@
         /* Section Héro Plein Écran avec diaporama d'arrière-plan */
         .hero-section {
             position: relative;
-            min-height: 80vh;
+            min-height: 68vh;
             display: flex;
             align-items: center;
             color: #fff;
-            padding-top: 100px;
+            padding-top: 88px;
             overflow: hidden;
         }
 
@@ -113,7 +113,7 @@
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
         .house-img-container {
-            height: 220px;
+            height: 180px;
             overflow: hidden;
             background-color: #10264a;
             display: flex;
@@ -207,14 +207,14 @@
             <div class="hero-bg-slide"></div>
         </div>
 
-        <div class="container text-center py-5 hero-content">
+        <div class="container text-center py-4 hero-content">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <div class="mb-4">
+                    <div class="mb-3">
                         <span class="badge bg-info text-dark px-3 py-2 rounded-pill fw-bold fs-6 shadow-sm">L’immobilier, en toute confiance</span>
                     </div>
-                    <h1 class="display-4 fw-bold mb-4 text-white">Le bon logement peut changer votre quotidien.</h1>
-                    <p class="lead text-white-50 mx-auto" style="max-width: 700px;">
+                    <h1 class="display-4 fw-bold mb-3 text-white">Le bon logement peut changer votre quotidien.</h1>
+                    <p class="lead text-white-50 mx-auto mb-0" style="max-width: 700px;">
                         À la recherche d’un endroit à appeler chez vous, ou prêt à louer et gérer vos biens plus simplement ? GestionLoyer rapproche locataires et gestionnaires, du premier contact au suivi des loyers.
                     </p>
                 </div>
@@ -224,13 +224,13 @@
 
     <!-- Section Catalogue des Maisons Disponibles -->
     <main class="catalogue-section flex-grow-1">
-        <div class="container my-5 py-4">
-            <div class="text-center mb-5">
+        <div class="container my-4 py-3">
+            <div class="text-center mb-4">
                 <h2 class="fw-bold text-white">Logements disponibles</h2>
                 <p class="text-white-50 mx-auto" style="max-width: 680px;">Consultez les logements disponibles et comparez leur adresse, leur description et leur loyer mensuel.</p>
             </div>
 
-            <div class="row g-4 justify-content-center">
+            <div class="row g-3 justify-content-center">
                 @forelse($houses as $house)
                     <div class="col-md-6 col-xl-4">
                         <article class="house-card h-100 d-flex flex-column">
@@ -245,7 +245,7 @@
                                 @endif
                             </div>
 
-                            <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="p-3 d-flex flex-column flex-grow-1">
                                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                                     <h3 class="h5 fw-bold text-white mb-0">{{ $house->title }}</h3>
                                     <span class="badge rounded-pill text-bg-success">Disponible</span>
@@ -279,7 +279,7 @@
                     </div>
                 @empty
                     <div class="col-12 text-center py-5">
-                        <div class="empty-houses p-4 shadow-sm rounded-4 d-inline-block border">
+                        <div class="empty-houses p-3 shadow-sm rounded-4 d-inline-block border">
                             <i class="bi bi-house-slash fs-1 text-white-50 mb-2 d-block"></i>
                             <p class="text-white-50 mb-0">Aucune maison disponible pour le moment. Revenez un peu plus tard !</p>
                         </div>
@@ -290,7 +290,7 @@
     </main>
 
     <!-- Pied de page -->
-    <footer class="text-white text-center py-4 mt-auto border-top border-secondary opacity-75">
+    <footer class="text-white text-center py-3 mt-auto border-top border-secondary opacity-75">
         <div class="container">
             <p class="mb-0 text-white-50 small">&copy; 2026 GestionLoyer Tous droits réservés.</p>
         </div>

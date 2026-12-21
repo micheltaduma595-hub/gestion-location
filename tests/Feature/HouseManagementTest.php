@@ -56,6 +56,8 @@ class HouseManagementTest extends TestCase
             ->assertSee('linear-gradient(135deg, #0b1c3c 0%, #173868 50%, #1e4b87 100%)')
             ->assertSee('class="catalogue-section flex-grow-1"', false)
             ->assertSee('background: linear-gradient(145deg, #10264a 0%, #173868 100%)')
+            ->assertSee('min-height: 68vh')
+            ->assertSee('height: 180px')
             ->assertSee('Logements disponibles')
             ->assertSee('Consultez les logements disponibles')
             ->assertSee('Disponible')
