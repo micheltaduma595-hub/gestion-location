@@ -58,6 +58,8 @@ class HouseManagementTest extends TestCase
             ->assertSee('background: linear-gradient(145deg, #10264a 0%, #173868 100%)')
             ->assertSee('min-height: 68vh')
             ->assertSee('height: 180px')
+            ->assertSee('downloads/gestion-loyer.apk')
+            ->assertSee('Télécharger l’application Android')
             ->assertSee('Logements disponibles')
             ->assertSee('Consultez les logements disponibles')
             ->assertSee('Disponible')

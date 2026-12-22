@@ -217,6 +217,12 @@
                     <p class="lead text-white-50 mx-auto mb-0" style="max-width: 700px;">
                         À la recherche d’un endroit à appeler chez vous, ou prêt à louer et gérer vos biens plus simplement ? GestionLoyer rapproche locataires et gestionnaires, du premier contact au suivi des loyers.
                     </p>
+                    <div class="mt-4">
+                        <a href="{{ asset('downloads/gestion-loyer.apk') }}" class="btn btn-info rounded-pill px-4 fw-semibold shadow-sm" download="GestionLoyer.apk">
+                            <i class="bi bi-download me-2"></i>Télécharger l’application Android
+                        </a>
+                        <p class="text-white-50 small mt-2 mb-0">Disponible pour les appareils Android</p>
+                    </div>
                 </div>
             </div>
         </div>
