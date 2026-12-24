@@ -296,11 +296,7 @@
     </main>
 
     <!-- Pied de page -->
-    <footer class="text-white text-center py-3 mt-auto border-top border-secondary opacity-75">
-        <div class="container">
-            <p class="mb-0 text-white-50 small">&copy; 2026 GestionLoyer Tous droits réservés.</p>
-        </div>
-    </footer>
+    @include('components.site-footer')
 
     @include('components.rental-assistant')
 
