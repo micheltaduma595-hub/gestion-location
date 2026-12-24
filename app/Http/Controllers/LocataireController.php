@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Locataire;
 use App\Models\House;
+use App\Models\Locataire;
 use App\Models\User;
 use App\Support\SiteLogo;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -51,9 +51,9 @@ class LocataireController extends Controller
         $siteLogo = SiteLogo::path();
         $logoDisk = Storage::disk('public');
         $siteLogoData = $siteLogo && $logoDisk->exists($siteLogo)
-            ? 'data:' . $logoDisk->mimeType($siteLogo) . ';base64,' . base64_encode($logoDisk->get($siteLogo))
+            ? 'data:'.$logoDisk->mimeType($siteLogo).';base64,'.base64_encode($logoDisk->get($siteLogo))
             : null;
-        $flagData = 'data:image/svg+xml;base64,' . base64_encode(
+        $flagData = 'data:image/svg+xml;base64,'.base64_encode(
             file_get_contents(public_path('images/drapeau-rdc.svg'))
         );
 
@@ -124,6 +124,7 @@ class LocataireController extends Controller
         $maisonsDisponibles = House::whereNull('locataire_id')
             ->whereDoesntHave('leases', fn ($query) => $query->where('status', 'actif'))
             ->get();
+
         return view('locataires.attribuer', compact('locataire', 'maisonsDisponibles'));
     }
 
@@ -174,7 +175,7 @@ class LocataireController extends Controller
             'postnom' => 'nullable|string|max:255',
             'prenom' => 'required|string|max:255',
             'telephone' => 'required|string|max:20',
-            'email' => 'nullable|email|unique:locataires,email,' . $locataire->id,
+            'email' => 'nullable|email|unique:locataires,email,'.$locataire->id,
             'profession' => 'nullable|string|max:255',
         ]);
 

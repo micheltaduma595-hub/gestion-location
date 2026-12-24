@@ -33,8 +33,7 @@ class LeaseExpirationAlertsTest extends TestCase
 
         Notification::assertSentTo($lease->client, LeaseExpirationAlert::class, fn ($notification) => ! $notification->isOverdue);
         Notification::assertSentToTimes($lease->client, LeaseExpirationAlert::class, 1);
-        Notification::assertSentTo($lease->house->user, LeaseExpirationSentNotice::class, fn ($notification) =>
-            $notification->recipient->is($lease->client) && ! $notification->isOverdue
+        Notification::assertSentTo($lease->house->user, LeaseExpirationSentNotice::class, fn ($notification) => $notification->recipient->is($lease->client) && ! $notification->isOverdue
         );
         $this->assertNotNull($lease->fresh()->expiration_reminder_sent_at);
     }
@@ -48,8 +47,7 @@ class LeaseExpirationAlertsTest extends TestCase
         $this->artisan('leases:send-expiration-alerts')->assertSuccessful();
 
         Notification::assertSentTo($lease->client, LeaseExpirationAlert::class, fn ($notification) => $notification->isOverdue);
-        Notification::assertSentTo($lease->house->user, LeaseExpirationSentNotice::class, fn ($notification) =>
-            $notification->recipient->is($lease->client) && $notification->isOverdue
+        Notification::assertSentTo($lease->house->user, LeaseExpirationSentNotice::class, fn ($notification) => $notification->recipient->is($lease->client) && $notification->isOverdue
         );
         $this->assertNotNull($lease->fresh()->expiration_overdue_sent_at);
     }

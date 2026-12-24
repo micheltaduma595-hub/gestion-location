@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Locataire;
-use App\Models\User; // 👈 1. Importation du modèle Locataire
+use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -37,7 +37,7 @@ class RegisteredUserController extends Controller
             'postnom' => ['nullable', 'string', 'max:80'],
             'prenom' => ['required', 'string', 'max:80'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'telephone' => ['nullable', 'string', 'max:20'], // Attention à bien utiliser 'telephone' comme dans votre formulaire view
+            'telephone' => ['nullable', 'string', 'max:20'],
             'profession' => ['nullable', 'string', 'max:255'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);

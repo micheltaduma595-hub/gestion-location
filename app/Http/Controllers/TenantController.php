@@ -12,6 +12,7 @@ class TenantController extends Controller
     public function index()
     {
         $tenants = User::where('role', 'client')->latest()->get();
+
         return view('tenants.index', compact('tenants'));
     }
 
@@ -53,7 +54,7 @@ class TenantController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $tenant->id,
+            'email' => 'required|email|unique:users,email,'.$tenant->id,
             'phone' => 'required|string|max:20',
         ]);
 
@@ -70,6 +71,7 @@ class TenantController extends Controller
     public function destroy(User $tenant)
     {
         $tenant->delete();
+
         return redirect()->route('tenants.index')->with('success', 'Locataire supprimé avec succès !');
     }
 }

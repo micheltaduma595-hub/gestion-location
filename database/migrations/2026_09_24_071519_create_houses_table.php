@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('houses', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Le gestionnaire propriétaire
-            
-            // 👇 Ajoutez cette ligne pour lier la maison au locataire
+
+            // Locataire actuellement associé au logement, le cas échéant.
             $table->foreignId('locataire_id')->nullable()->constrained('locataires')->onDelete('set null');
 
             $table->string('title');

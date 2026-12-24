@@ -13,7 +13,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RentalAssistantController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingsController;
-use App\Http\Controllers\SiteLogoController; // 👈 Importation du contrôleur de contact
+use App\Http\Controllers\SiteLogoController;
 use App\Http\Controllers\SitePageImageController;
 use App\Http\Controllers\UserController;
 use App\Models\House;
@@ -26,7 +26,7 @@ Route::get('/', function () {
     return view('welcome', compact('houses'));
 })->name('home');
 
-// Nouvelles pages séparées
+// Pages publiques
 Route::get('/services', function () {
     return view('services', ['serviceImages' => SitePageImages::forPage('services')]);
 })->name('services');
@@ -35,14 +35,14 @@ Route::get('/apropos', function () {
     return view('apropos', ['aboutImages' => SitePageImages::forPage('apropos')]);
 })->name('apropos');
 
-// 👇 Routes pour la page de contact et le traitement du formulaire (GET et POST)
+// Formulaire de contact
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
 Route::post('/assistant-locatif', RentalAssistantController::class)
     ->middleware('throttle:5,1')
     ->name('rental-assistant.ask');
 
-// Tableau de bord redirigé vers le DashboardController
+// Tableau de bord
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
@@ -51,7 +51,7 @@ Route::get('/dashboard/{section}', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('client.dashboard.section');
 
-// Routes protégées par l'authentification
+// Routes réservées aux utilisateurs connectés
 Route::middleware('auth')->group(function () {
     Route::get('/members', [MemberController::class, 'index'])->name('members.index');
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
