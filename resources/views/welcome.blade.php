@@ -54,6 +54,7 @@
             background-size: cover;
             background-position: center;
             opacity: 0;
+            filter: blur(5px);
             animation: bgSlideAnimation 18s infinite ease-in-out;
         }
 
@@ -74,11 +75,11 @@
         }
 
         @keyframes bgSlideAnimation {
-            0% { opacity: 0; transform: scale(1); }
+            0% { opacity: 0; transform: scale(1.1); }
             8% { opacity: 1; }
             33% { opacity: 1; }
-            41% { opacity: 0; transform: scale(1.05); }
-            100% { opacity: 0; }
+            41% { opacity: 0; transform: scale(1.15); }
+            100% { opacity: 0; transform: scale(1.1); }
         }
 
         .hero-content {
