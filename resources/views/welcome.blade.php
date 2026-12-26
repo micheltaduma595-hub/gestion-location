@@ -222,7 +222,7 @@
                         <a href="{{ asset('downloads/gestion-loyer.apk') }}" class="btn btn-info rounded-pill px-4 fw-semibold shadow-sm" download="GestionLoyer.apk">
                             <i class="bi bi-download me-2"></i>Télécharger l’application Android
                         </a>
-                        <p class="text-white-50 small mt-2 mb-0">Disponible pour les appareils Android</p>
+                        <p class="text-white-50 small mt-2 mb-0">Disponible sur Android</p>
                     </div>
                 </div>
             </div>
